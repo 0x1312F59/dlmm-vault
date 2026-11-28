@@ -1,0 +1,8 @@
+target/
+node_modules/
+tests/fixtures/lb_clmm.so
+.env
+*.keypair.json
+app/.next/
+app/tsconfig.tsbuildinfo
+app/next-env.d.ts

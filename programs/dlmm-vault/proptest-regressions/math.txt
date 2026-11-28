@@ -1,0 +1,9 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 427bd12eb7fb519c2992edd45e3b015a6fc01e22dd32ff0ef3cdb7197813a650 # shrinks to (tx, ty, s) = (125123863550905366, 0, 1826692319344441377), max_x = 1138432053334780731, max_y = 0
+cc 9fefb81870b90e0a7370ac5fa2704c28150e46a8142019bd46e3cd22824fde66 # shrinks to (tx, ty, s) = (69683896227226949, 52861988569430582, 7769002613912577), max_x = 0, max_y = 7
+cc 4e9ca68ed6ec4416428337c8e84c096e9ed4efeb6bd45d67ee2fee4ae150f3bf # shrinks to (tx, ty, s) = (50164720787539628, 889494495154415062, 31699879256953048), max_x = 990174225589185257, max_y = 0

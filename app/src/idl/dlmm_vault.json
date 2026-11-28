@@ -1,0 +1,1264 @@
+{
+  "address": "D7Q3dqKntPzkT6hER6G6TkYqg1fAvFUkKsaExdSyNDKX",
+  "metadata": {
+    "name": "dlmm_vault",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "A share-based vault that provides liquidity to one Meteora DLMM pool"
+  },
+  "instructions": [
+    {
+      "name": "deploy_idle",
+      "docs": [
+        "Keeper: adds idle tokens (new deposits, harvested fees) to the in-range position."
+      ],
+      "discriminator": [
+        7,
+        172,
+        242,
+        51,
+        139,
+        160,
+        43,
+        255
+      ],
+      "accounts": [
+        {
+          "name": "keeper",
+          "signer": true
+        },
+        {
+          "name": "vault",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "vault.lb_pair",
+                "account": "Vault"
+              }
+            ]
+          }
+        },
+        {
+          "name": "pool",
+          "accounts": [
+            {
+              "name": "lb_pair",
+              "writable": true
+            },
+            {
+              "name": "bin_array_bitmap_extension",
+              "writable": true,
+              "optional": true
+            },
+            {
+              "name": "reserve_x",
+              "writable": true
+            },
+            {
+              "name": "reserve_y",
+              "writable": true
+            },
+            {
+              "name": "token_x_mint"
+            },
+            {
+              "name": "token_y_mint"
+            },
+            {
+              "name": "token_x_program"
+            },
+            {
+              "name": "token_y_program"
+            },
+            {
+              "name": "memo_program",
+              "address": "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr"
+            },
+            {
+              "name": "event_authority"
+            },
+            {
+              "name": "dlmm_program",
+              "address": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo"
+            }
+          ]
+        },
+        {
+          "name": "position",
+          "writable": true
+        },
+        {
+          "name": "token_x_vault",
+          "writable": true
+        },
+        {
+          "name": "token_y_vault",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "shape",
+          "type": {
+            "defined": {
+              "name": "Shape"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "deposit",
+      "docs": [
+        "Deposits at most `max_x`/`max_y` in proportion to the vault's holdings."
+      ],
+      "discriminator": [
+        242,
+        35,
+        198,
+        137,
+        82,
+        225,
+        242,
+        182
+      ],
+      "accounts": [
+        {
+          "name": "user",
+          "signer": true
+        },
+        {
+          "name": "vault",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "vault.lb_pair",
+                "account": "Vault"
+              }
+            ]
+          }
+        },
+        {
+          "name": "pool",
+          "accounts": [
+            {
+              "name": "lb_pair",
+              "writable": true
+            },
+            {
+              "name": "bin_array_bitmap_extension",
+              "writable": true,
+              "optional": true
+            },
+            {
+              "name": "reserve_x",
+              "writable": true
+            },
+            {
+              "name": "reserve_y",
+              "writable": true
+            },
+            {
+              "name": "token_x_mint"
+            },
+            {
+              "name": "token_y_mint"
+            },
+            {
+              "name": "token_x_program"
+            },
+            {
+              "name": "token_y_program"
+            },
+            {
+              "name": "memo_program",
+              "address": "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr"
+            },
+            {
+              "name": "event_authority"
+            },
+            {
+              "name": "dlmm_program",
+              "address": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo"
+            }
+          ]
+        },
+        {
+          "name": "position",
+          "writable": true,
+          "optional": true
+        },
+        {
+          "name": "token_x_vault",
+          "writable": true
+        },
+        {
+          "name": "token_y_vault",
+          "writable": true
+        },
+        {
+          "name": "share_mint",
+          "writable": true
+        },
+        {
+          "name": "locked_shares",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  111,
+                  99,
+                  107,
+                  101,
+                  100
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "vault"
+              }
+            ]
+          }
+        },
+        {
+          "name": "user_token_x",
+          "writable": true
+        },
+        {
+          "name": "user_token_y",
+          "writable": true
+        },
+        {
+          "name": "user_shares",
+          "writable": true
+        },
+        {
+          "name": "share_token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": [
+        {
+          "name": "max_x",
+          "type": "u64"
+        },
+        {
+          "name": "max_y",
+          "type": "u64"
+        },
+        {
+          "name": "min_shares",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "harvest",
+      "docs": [
+        "Claims the position's swap fees into the vault (anyone may call it)."
+      ],
+      "discriminator": [
+        228,
+        241,
+        31,
+        182,
+        53,
+        169,
+        59,
+        199
+      ],
+      "accounts": [
+        {
+          "name": "vault",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "vault.lb_pair",
+                "account": "Vault"
+              }
+            ]
+          }
+        },
+        {
+          "name": "pool",
+          "accounts": [
+            {
+              "name": "lb_pair",
+              "writable": true
+            },
+            {
+              "name": "bin_array_bitmap_extension",
+              "writable": true,
+              "optional": true
+            },
+            {
+              "name": "reserve_x",
+              "writable": true
+            },
+            {
+              "name": "reserve_y",
+              "writable": true
+            },
+            {
+              "name": "token_x_mint"
+            },
+            {
+              "name": "token_y_mint"
+            },
+            {
+              "name": "token_x_program"
+            },
+            {
+              "name": "token_y_program"
+            },
+            {
+              "name": "memo_program",
+              "address": "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr"
+            },
+            {
+              "name": "event_authority"
+            },
+            {
+              "name": "dlmm_program",
+              "address": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo"
+            }
+          ]
+        },
+        {
+          "name": "position",
+          "writable": true
+        },
+        {
+          "name": "token_x_vault",
+          "writable": true
+        },
+        {
+          "name": "token_y_vault",
+          "writable": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "initialize_vault",
+      "docs": [
+        "Creates the vault for one DLMM pool, with its token accounts and share mint."
+      ],
+      "discriminator": [
+        48,
+        191,
+        163,
+        44,
+        71,
+        129,
+        63,
+        164
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "lb_pair"
+              }
+            ]
+          }
+        },
+        {
+          "name": "lb_pair"
+        },
+        {
+          "name": "token_x_mint"
+        },
+        {
+          "name": "token_y_mint"
+        },
+        {
+          "name": "token_x_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  116,
+                  111,
+                  107,
+                  101,
+                  110,
+                  95,
+                  120
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "vault"
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_y_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  116,
+                  111,
+                  107,
+                  101,
+                  110,
+                  95,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "vault"
+              }
+            ]
+          }
+        },
+        {
+          "name": "share_mint",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  104,
+                  97,
+                  114,
+                  101,
+                  115
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "vault"
+              }
+            ]
+          }
+        },
+        {
+          "name": "locked_shares",
+          "docs": [
+            "Holds [`LOCKED_SHARES`]; no instruction ever moves them."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  111,
+                  99,
+                  107,
+                  101,
+                  100
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "vault"
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_x_program"
+        },
+        {
+          "name": "token_y_program"
+        },
+        {
+          "name": "share_token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "config",
+          "type": {
+            "defined": {
+              "name": "VaultConfig"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "rebalance",
+      "docs": [
+        "Keeper: closes the out-of-range position and opens `width` bins from `lower_bin_id`",
+        "around the active bin with everything the vault holds. The first",
+        "`old_bin_arrays` remaining accounts cover the old position, the rest the new one."
+      ],
+      "discriminator": [
+        108,
+        158,
+        77,
+        9,
+        210,
+        52,
+        88,
+        62
+      ],
+      "accounts": [
+        {
+          "name": "keeper",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "vault.lb_pair",
+                "account": "Vault"
+              }
+            ]
+          }
+        },
+        {
+          "name": "pool",
+          "accounts": [
+            {
+              "name": "lb_pair",
+              "writable": true
+            },
+            {
+              "name": "bin_array_bitmap_extension",
+              "writable": true,
+              "optional": true
+            },
+            {
+              "name": "reserve_x",
+              "writable": true
+            },
+            {
+              "name": "reserve_y",
+              "writable": true
+            },
+            {
+              "name": "token_x_mint"
+            },
+            {
+              "name": "token_y_mint"
+            },
+            {
+              "name": "token_x_program"
+            },
+            {
+              "name": "token_y_program"
+            },
+            {
+              "name": "memo_program",
+              "address": "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr"
+            },
+            {
+              "name": "event_authority"
+            },
+            {
+              "name": "dlmm_program",
+              "address": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo"
+            }
+          ]
+        },
+        {
+          "name": "old_position",
+          "writable": true,
+          "optional": true
+        },
+        {
+          "name": "new_position",
+          "writable": true
+        },
+        {
+          "name": "token_x_vault",
+          "writable": true
+        },
+        {
+          "name": "token_y_vault",
+          "writable": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "rent",
+          "address": "SysvarRent111111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "lower_bin_id",
+          "type": "i32"
+        },
+        {
+          "name": "width",
+          "type": "i32"
+        },
+        {
+          "name": "shape",
+          "type": {
+            "defined": {
+              "name": "Shape"
+            }
+          }
+        },
+        {
+          "name": "old_bin_arrays",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "set_config",
+      "docs": [
+        "Admin: changes the keeper and the bounds it works within."
+      ],
+      "discriminator": [
+        108,
+        158,
+        154,
+        175,
+        212,
+        98,
+        52,
+        66
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "signer": true
+        },
+        {
+          "name": "vault",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "config",
+          "type": {
+            "defined": {
+              "name": "VaultConfig"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "withdraw",
+      "docs": [
+        "Burns `shares` for the matching part of the vault's idle tokens and position."
+      ],
+      "discriminator": [
+        183,
+        18,
+        70,
+        156,
+        148,
+        109,
+        161,
+        34
+      ],
+      "accounts": [
+        {
+          "name": "user",
+          "signer": true
+        },
+        {
+          "name": "vault",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "vault.lb_pair",
+                "account": "Vault"
+              }
+            ]
+          }
+        },
+        {
+          "name": "pool",
+          "accounts": [
+            {
+              "name": "lb_pair",
+              "writable": true
+            },
+            {
+              "name": "bin_array_bitmap_extension",
+              "writable": true,
+              "optional": true
+            },
+            {
+              "name": "reserve_x",
+              "writable": true
+            },
+            {
+              "name": "reserve_y",
+              "writable": true
+            },
+            {
+              "name": "token_x_mint"
+            },
+            {
+              "name": "token_y_mint"
+            },
+            {
+              "name": "token_x_program"
+            },
+            {
+              "name": "token_y_program"
+            },
+            {
+              "name": "memo_program",
+              "address": "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr"
+            },
+            {
+              "name": "event_authority"
+            },
+            {
+              "name": "dlmm_program",
+              "address": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo"
+            }
+          ]
+        },
+        {
+          "name": "position",
+          "writable": true,
+          "optional": true
+        },
+        {
+          "name": "token_x_vault",
+          "writable": true
+        },
+        {
+          "name": "token_y_vault",
+          "writable": true
+        },
+        {
+          "name": "share_mint",
+          "writable": true
+        },
+        {
+          "name": "user_token_x",
+          "writable": true
+        },
+        {
+          "name": "user_token_y",
+          "writable": true
+        },
+        {
+          "name": "user_shares",
+          "writable": true
+        },
+        {
+          "name": "share_token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": [
+        {
+          "name": "shares",
+          "type": "u64"
+        },
+        {
+          "name": "min_x",
+          "type": "u64"
+        },
+        {
+          "name": "min_y",
+          "type": "u64"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Vault",
+      "discriminator": [
+        211,
+        8,
+        232,
+        43,
+        2,
+        152,
+        117,
+        119
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "Deposited",
+      "discriminator": [
+        111,
+        141,
+        26,
+        45,
+        161,
+        35,
+        100,
+        57
+      ]
+    },
+    {
+      "name": "Rebalanced",
+      "discriminator": [
+        74,
+        101,
+        57,
+        244,
+        181,
+        179,
+        52,
+        182
+      ]
+    },
+    {
+      "name": "Withdrawn",
+      "discriminator": [
+        20,
+        89,
+        223,
+        198,
+        194,
+        124,
+        219,
+        13
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "NotAnLbPair",
+      "msg": "account is not a DLMM LbPair"
+    },
+    {
+      "code": 6001,
+      "name": "NotAPosition",
+      "msg": "account is not a DLMM PositionV2"
+    },
+    {
+      "code": 6002,
+      "name": "NotABinArray",
+      "msg": "account is not a bin array of this pool"
+    },
+    {
+      "code": 6003,
+      "name": "MissingBinArray",
+      "msg": "a bin array the position touches was not passed"
+    },
+    {
+      "code": 6004,
+      "name": "MathOverflow",
+      "msg": "arithmetic overflow"
+    },
+    {
+      "code": 6005,
+      "name": "NotKeeper",
+      "msg": "only the keeper can do this"
+    },
+    {
+      "code": 6006,
+      "name": "NotAdmin",
+      "msg": "only the admin can do this"
+    },
+    {
+      "code": 6007,
+      "name": "AccountMismatch",
+      "msg": "account does not match the vault or the pool"
+    },
+    {
+      "code": 6008,
+      "name": "InvalidWidth",
+      "msg": "position width must be between 1 and the vault's maximum"
+    },
+    {
+      "code": 6009,
+      "name": "ActiveBinOutsideRange",
+      "msg": "the active bin must lie inside the new range"
+    },
+    {
+      "code": 6010,
+      "name": "PositionInRange",
+      "msg": "the position is still in range: rebalancing now would only churn"
+    },
+    {
+      "code": 6011,
+      "name": "Cooldown",
+      "msg": "the rebalance cooldown has not passed"
+    },
+    {
+      "code": 6012,
+      "name": "NoPosition",
+      "msg": "the vault has no position"
+    },
+    {
+      "code": 6013,
+      "name": "ZeroShares",
+      "msg": "deposit too small: no shares would be minted"
+    },
+    {
+      "code": 6014,
+      "name": "SharesBelowMinimum",
+      "msg": "fewer shares than the minimum asked for"
+    },
+    {
+      "code": 6015,
+      "name": "FirstDepositTooSmall",
+      "msg": "first deposit too small"
+    },
+    {
+      "code": 6016,
+      "name": "AmountBelowMinimum",
+      "msg": "withdrawal below the minimum amounts asked for"
+    },
+    {
+      "code": 6017,
+      "name": "StrategyNotAllowed",
+      "msg": "strategy type not allowed"
+    },
+    {
+      "code": 6018,
+      "name": "InvalidConfig",
+      "msg": "config value out of bounds"
+    }
+  ],
+  "types": [
+    {
+      "name": "Deposited",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "user",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount_x",
+            "type": "u64"
+          },
+          {
+            "name": "amount_y",
+            "type": "u64"
+          },
+          {
+            "name": "shares",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Rebalanced",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "position",
+            "type": "pubkey"
+          },
+          {
+            "name": "lower_bin_id",
+            "type": "i32"
+          },
+          {
+            "name": "width",
+            "type": "i32"
+          },
+          {
+            "name": "active_id",
+            "type": "i32"
+          },
+          {
+            "name": "amount_x",
+            "type": "u64"
+          },
+          {
+            "name": "amount_y",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Shape",
+      "docs": [
+        "How the keeper spreads liquidity over the range; maps to DLMM's imbalanced strategies,",
+        "which accept any ratio of the two tokens."
+      ],
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Spot"
+          },
+          {
+            "name": "Curve"
+          },
+          {
+            "name": "BidAsk"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Vault",
+      "docs": [
+        "One vault per DLMM pool. The vault PDA owns the idle token accounts and the DLMM position;",
+        "no instruction moves tokens anywhere except back to share holders."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "admin",
+            "docs": [
+              "Can change the keeper and the bounds below; cannot move funds."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "keeper",
+            "docs": [
+              "Can rebalance the position within the bounds below; cannot move funds."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "lb_pair",
+            "type": "pubkey"
+          },
+          {
+            "name": "token_x_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "token_y_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "token_x_vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "token_y_vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "share_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "position",
+            "docs": [
+              "The current DLMM position, or the default key when the vault holds none."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "lower_bin_id",
+            "type": "i32"
+          },
+          {
+            "name": "width",
+            "type": "i32"
+          },
+          {
+            "name": "max_width",
+            "docs": [
+              "Widest position the keeper may open (at most 70 bins)."
+            ],
+            "type": "i32"
+          },
+          {
+            "name": "rebalance_cooldown",
+            "docs": [
+              "Minimum seconds between two rebalances."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "last_rebalance_at",
+            "type": "i64"
+          },
+          {
+            "name": "max_active_bin_slippage",
+            "docs": [
+              "How far the active bin may move between the keeper's observation and execution."
+            ],
+            "type": "i32"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "share_mint_bump",
+            "type": "u8"
+          },
+          {
+            "name": "token_x_bump",
+            "type": "u8"
+          },
+          {
+            "name": "token_y_bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "VaultConfig",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "keeper",
+            "type": "pubkey"
+          },
+          {
+            "name": "max_width",
+            "type": "i32"
+          },
+          {
+            "name": "rebalance_cooldown",
+            "type": "i64"
+          },
+          {
+            "name": "max_active_bin_slippage",
+            "type": "i32"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Withdrawn",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "user",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount_x",
+            "type": "u64"
+          },
+          {
+            "name": "amount_y",
+            "type": "u64"
+          },
+          {
+            "name": "shares",
+            "type": "u64"
+          }
+        ]
+      }
+    }
+  ]
+}

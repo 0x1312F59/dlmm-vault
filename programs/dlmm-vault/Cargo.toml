@@ -1,0 +1,43 @@
+[package]
+name = "dlmm-vault"
+version = "0.1.0"
+edition = "2021"
+description = "A share-based vault that provides liquidity to one Meteora DLMM pool"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "dlmm_vault"
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+custom-heap = []
+custom-panic = []
+anchor-debug = []
+idl-build = ["anchor-lang/idl-build", "anchor-spl/idl-build"]
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }
+
+[dependencies]
+anchor-lang = "1.2.2"
+anchor-spl = { version = "1.2.2", default-features = false, features = ["solana-v3", "token", "token_2022", "token_2022_extensions", "associated_token"] }
+bytemuck = { version = "1", features = ["derive", "min_const_generics"] }
+
+[dev-dependencies]
+litesvm = "0.18.2"
+solana-account = "4.3"
+solana-address = "2.7"
+solana-clock = "3.2"
+solana-instruction = "3.5"
+solana-keypair = "3.1"
+solana-message = "4.2"
+solana-signer = "3"
+solana-transaction = "4.3"
+base64 = "0.22"
+proptest = "1"
+serde_json = "1"
